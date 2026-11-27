@@ -297,7 +297,9 @@ Needs Node.js 22.18+ and Docker running locally.
 3. Add `<PUBLIC_URL>/oauth/google/callback` as an authorized redirect URI on your Google OAuth client.
 
 On the first deploy you don't know the workers.dev URL yet: deploy once, then deploy again with the
-printed URL. To change one secret later, use *Workers & Pages → ga4-mcp → Settings → Variables and
+printed URL. If the Worker is connected to Git with Workers Builds, set the production deploy command to
+`npx cf deploy` and the preview command to `npx cf build`: cf previews do not support Durable
+Object-managed Containers. To change one secret later, use *Workers & Pages → ga4-mcp → Settings → Variables and
 Secrets* in the Cloudflare dashboard. To deploy an image you built and pushed yourself
 (`npx cf containers push --tag ga4-mcp:TAG`), set `GA4_MCP_IMAGE` to the pushed registry reference.
 The container sleeps after 30 minutes idle; the first request after that takes a few seconds.
