@@ -6,21 +6,13 @@ import { bindings, defineConfig, defineContainer, exports } from "cf/config";
 // one pushed with `cf containers push`), set GA4_MCP_IMAGE to its registry reference.
 const prebuiltImage = process.env.GA4_MCP_IMAGE;
 
-// A Container application belongs to one Durable Object namespace, so each preview needs its own
-// application name. Workers Builds sets WORKERS_CI_BRANCH. The pattern matches the names that
-// `wrangler preview` created before.
-const branchSlug = (process.env.WORKERS_CI_BRANCH ?? "local")
-	.toLowerCase()
-	.replace(/[^a-z0-9]+/g, "-")
-	.replace(/^-+|-+$/g, "");
-
-const ga4McpContainer = defineContainer((ctx) => ({
-	// Production: matches the application name that Wrangler created, so deploys update it in place.
-	name: ctx.isPreview ? `ga4-mcp_${branchSlug}_Ga4McpContainer` : "ga4-mcp-ga4mcpcontainer",
+const ga4McpContainer = defineContainer({
+	// Matches the application name that Wrangler created, so deploys update it in place.
+	name: "ga4-mcp-ga4mcpcontainer",
 	image: prebuiltImage ? { reference: prebuiltImage } : { dockerfile: "./Dockerfile" },
 	instanceType: "basic",
 	maxInstances: 1,
-}));
+});
 
 export default defineConfig({
 	containers: [ga4McpContainer],
